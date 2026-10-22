@@ -1,0 +1,41 @@
+{
+  "case": "stations_4",
+  "seed": 1006,
+  "policy": "no_retry_estimate",
+  "rt_miss_fraction": 0.13224999999999998,
+  "rt_p99_ms": 17.732375509029787,
+  "bg_goodput_mbps": 14.73792,
+  "bg_delivery_fraction": 0.8401567713574493,
+  "bg_p95_delay_ms": 1103.5263667385364,
+  "service_jain": 0.9599085299892499,
+  "airtime_jain": 0.8964331752231913,
+  "mean_attempts": 1.0581587367117349,
+  "scheduler_us_per_decision": 23.44044277015172,
+  "scheduler_decisions": 19378,
+  "rt_on_time": 3471,
+  "per_station_service_s": [
+    2.9863320000000124,
+    2.9831883333329876,
+    2.2430078024471958,
+    1.7872166296299488
+  ],
+  "per_station_airtime_s": [
+    2.594132000000286,
+    2.348533333333423,
+    1.496998802447787,
+    1.0236096296305788
+  ],
+  "rt_generated": 4000,
+  "rt_delivered": 3471,
+  "rt_expired": 0,
+  "rt_overflow": 519,
+  "rt_retry_failed": 10,
+  "rt_outstanding": 0,
+  "bg_generated": 18881,
+  "bg_delivered": 15863,
+  "bg_expired": 0,
+  "bg_overflow": 2984,
+  "bg_retry_failed": 34,
+  "bg_outstanding": 0,
+  "simulation_wall_seconds": 1.2184329000001526
+}

@@ -1,0 +1,10 @@
+{
+  "stations": 12,
+  "quantum_s": 0.001898848150878806,
+  "credit_cap_s": 0.02,
+  "urgency_horizon_s": 0.007361509055855722,
+  "fairness_weight": 0.24777516330878516,
+  "background_share": 0.193954326508006,
+  "background_debt_cap_s": 0.02,
+  "estimator_alpha": 0.2
+}

@@ -1,0 +1,8 @@
+{
+  "bootstrap_repetitions": 10000,
+  "analysis_seed": 314159,
+  "confidence_level": 0.95,
+  "significance_threshold": 0.05,
+  "test": "two-sided paired Wilcoxon signed-rank",
+  "multiplicity": "Holm across all valid tests in this suite"
+}

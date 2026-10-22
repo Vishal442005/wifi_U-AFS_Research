@@ -1,0 +1,41 @@
+{
+  "case": "edca_stations_4",
+  "seed": 3003,
+  "policy": "proposed",
+  "rt_miss_fraction": 0.14275000000000004,
+  "rt_p99_ms": 18.080369529678766,
+  "bg_goodput_mbps": 14.55456,
+  "bg_delivery_fraction": 0.8403728362183756,
+  "bg_p95_delay_ms": 1120.810838708493,
+  "service_jain": 0.974862191990984,
+  "airtime_jain": 0.9169871103916737,
+  "mean_attempts": 1.0738760253348563,
+  "scheduler_us_per_decision": 33.216945280863875,
+  "scheduler_decisions": 19262,
+  "rt_on_time": 3429,
+  "per_station_service_s": [
+    2.8548956666665566,
+    2.848358239137109,
+    2.421627333334337,
+    1.8745915555558716
+  ],
+  "per_station_airtime_s": [
+    2.478742666666907,
+    2.247099239137601,
+    1.6050853333348618,
+    1.0604075555564692
+  ],
+  "rt_generated": 4000,
+  "rt_delivered": 3430,
+  "rt_expired": 0,
+  "rt_overflow": 558,
+  "rt_retry_failed": 12,
+  "rt_outstanding": 0,
+  "bg_generated": 18775,
+  "bg_delivered": 15778,
+  "bg_expired": 0,
+  "bg_overflow": 2955,
+  "bg_retry_failed": 42,
+  "bg_outstanding": 0,
+  "simulation_wall_seconds": 1.690117599995574
+}

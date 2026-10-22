@@ -1,0 +1,642 @@
+{
+  "experiment": {
+    "suite": "evaluation",
+    "seeds": 40,
+    "first_seed": 1001,
+    "packet_logs": false,
+    "policies": [
+      "round_robin",
+      "edf",
+      "service_drr",
+      "proposed",
+      "no_urgency",
+      "no_fairness",
+      "no_retry_estimate"
+    ],
+    "cases": [
+      {
+        "case": "reference",
+        "model": {
+          "duration_s": 10.0,
+          "drain_s": 1.0,
+          "stations": 12,
+          "rates_mbps": [
+            12.0,
+            24.0,
+            54.0,
+            108.0
+          ],
+          "background_mbps": 18.0,
+          "background_bursty": false,
+          "rt_bytes": 400,
+          "bg_bytes": 1200,
+          "rt_period_s": 0.01,
+          "deadline_s": 0.025,
+          "queue_limit": 256,
+          "max_attempts": 4,
+          "channel_bin_s": 0.05,
+          "bad_enter": 0.05,
+          "bad_exit": 0.35,
+          "good_success": 0.98,
+          "bad_success": 0.55,
+          "bad_rate_multiplier": 0.5
+        },
+        "scheduler": {
+          "stations": 12,
+          "quantum_s": 0.001,
+          "credit_cap_s": 0.02,
+          "urgency_horizon_s": 0.01,
+          "fairness_weight": 0.25,
+          "background_share": 0.2,
+          "background_debt_cap_s": 0.02,
+          "estimator_alpha": 0.2
+        }
+      },
+      {
+        "case": "stations_4",
+        "model": {
+          "duration_s": 10.0,
+          "drain_s": 1.0,
+          "stations": 4,
+          "rates_mbps": [
+            12.0,
+            24.0,
+            54.0,
+            108.0
+          ],
+          "background_mbps": 18.0,
+          "background_bursty": false,
+          "rt_bytes": 400,
+          "bg_bytes": 1200,
+          "rt_period_s": 0.01,
+          "deadline_s": 0.025,
+          "queue_limit": 256,
+          "max_attempts": 4,
+          "channel_bin_s": 0.05,
+          "bad_enter": 0.05,
+          "bad_exit": 0.35,
+          "good_success": 0.98,
+          "bad_success": 0.55,
+          "bad_rate_multiplier": 0.5
+        },
+        "scheduler": {
+          "stations": 4,
+          "quantum_s": 0.001,
+          "credit_cap_s": 0.02,
+          "urgency_horizon_s": 0.01,
+          "fairness_weight": 0.25,
+          "background_share": 0.2,
+          "background_debt_cap_s": 0.02,
+          "estimator_alpha": 0.2
+        }
+      },
+      {
+        "case": "stations_16",
+        "model": {
+          "duration_s": 10.0,
+          "drain_s": 1.0,
+          "stations": 16,
+          "rates_mbps": [
+            12.0,
+            24.0,
+            54.0,
+            108.0
+          ],
+          "background_mbps": 18.0,
+          "background_bursty": false,
+          "rt_bytes": 400,
+          "bg_bytes": 1200,
+          "rt_period_s": 0.01,
+          "deadline_s": 0.025,
+          "queue_limit": 256,
+          "max_attempts": 4,
+          "channel_bin_s": 0.05,
+          "bad_enter": 0.05,
+          "bad_exit": 0.35,
+          "good_success": 0.98,
+          "bad_success": 0.55,
+          "bad_rate_multiplier": 0.5
+        },
+        "scheduler": {
+          "stations": 16,
+          "quantum_s": 0.001,
+          "credit_cap_s": 0.02,
+          "urgency_horizon_s": 0.01,
+          "fairness_weight": 0.25,
+          "background_share": 0.2,
+          "background_debt_cap_s": 0.02,
+          "estimator_alpha": 0.2
+        }
+      },
+      {
+        "case": "stations_32",
+        "model": {
+          "duration_s": 10.0,
+          "drain_s": 1.0,
+          "stations": 32,
+          "rates_mbps": [
+            12.0,
+            24.0,
+            54.0,
+            108.0
+          ],
+          "background_mbps": 18.0,
+          "background_bursty": false,
+          "rt_bytes": 400,
+          "bg_bytes": 1200,
+          "rt_period_s": 0.01,
+          "deadline_s": 0.025,
+          "queue_limit": 256,
+          "max_attempts": 4,
+          "channel_bin_s": 0.05,
+          "bad_enter": 0.05,
+          "bad_exit": 0.35,
+          "good_success": 0.98,
+          "bad_success": 0.55,
+          "bad_rate_multiplier": 0.5
+        },
+        "scheduler": {
+          "stations": 32,
+          "quantum_s": 0.001,
+          "credit_cap_s": 0.02,
+          "urgency_horizon_s": 0.01,
+          "fairness_weight": 0.25,
+          "background_share": 0.2,
+          "background_debt_cap_s": 0.02,
+          "estimator_alpha": 0.2
+        }
+      },
+      {
+        "case": "background_mbps_6",
+        "model": {
+          "duration_s": 10.0,
+          "drain_s": 1.0,
+          "stations": 12,
+          "rates_mbps": [
+            12.0,
+            24.0,
+            54.0,
+            108.0
+          ],
+          "background_mbps": 6.0,
+          "background_bursty": false,
+          "rt_bytes": 400,
+          "bg_bytes": 1200,
+          "rt_period_s": 0.01,
+          "deadline_s": 0.025,
+          "queue_limit": 256,
+          "max_attempts": 4,
+          "channel_bin_s": 0.05,
+          "bad_enter": 0.05,
+          "bad_exit": 0.35,
+          "good_success": 0.98,
+          "bad_success": 0.55,
+          "bad_rate_multiplier": 0.5
+        },
+        "scheduler": {
+          "stations": 12,
+          "quantum_s": 0.001,
+          "credit_cap_s": 0.02,
+          "urgency_horizon_s": 0.01,
+          "fairness_weight": 0.25,
+          "background_share": 0.2,
+          "background_debt_cap_s": 0.02,
+          "estimator_alpha": 0.2
+        }
+      },
+      {
+        "case": "background_mbps_24",
+        "model": {
+          "duration_s": 10.0,
+          "drain_s": 1.0,
+          "stations": 12,
+          "rates_mbps": [
+            12.0,
+            24.0,
+            54.0,
+            108.0
+          ],
+          "background_mbps": 24.0,
+          "background_bursty": false,
+          "rt_bytes": 400,
+          "bg_bytes": 1200,
+          "rt_period_s": 0.01,
+          "deadline_s": 0.025,
+          "queue_limit": 256,
+          "max_attempts": 4,
+          "channel_bin_s": 0.05,
+          "bad_enter": 0.05,
+          "bad_exit": 0.35,
+          "good_success": 0.98,
+          "bad_success": 0.55,
+          "bad_rate_multiplier": 0.5
+        },
+        "scheduler": {
+          "stations": 12,
+          "quantum_s": 0.001,
+          "credit_cap_s": 0.02,
+          "urgency_horizon_s": 0.01,
+          "fairness_weight": 0.25,
+          "background_share": 0.2,
+          "background_debt_cap_s": 0.02,
+          "estimator_alpha": 0.2
+        }
+      },
+      {
+        "case": "background_mbps_36",
+        "model": {
+          "duration_s": 10.0,
+          "drain_s": 1.0,
+          "stations": 12,
+          "rates_mbps": [
+            12.0,
+            24.0,
+            54.0,
+            108.0
+          ],
+          "background_mbps": 36.0,
+          "background_bursty": false,
+          "rt_bytes": 400,
+          "bg_bytes": 1200,
+          "rt_period_s": 0.01,
+          "deadline_s": 0.025,
+          "queue_limit": 256,
+          "max_attempts": 4,
+          "channel_bin_s": 0.05,
+          "bad_enter": 0.05,
+          "bad_exit": 0.35,
+          "good_success": 0.98,
+          "bad_success": 0.55,
+          "bad_rate_multiplier": 0.5
+        },
+        "scheduler": {
+          "stations": 12,
+          "quantum_s": 0.001,
+          "credit_cap_s": 0.02,
+          "urgency_horizon_s": 0.01,
+          "fairness_weight": 0.25,
+          "background_share": 0.2,
+          "background_debt_cap_s": 0.02,
+          "estimator_alpha": 0.2
+        }
+      },
+      {
+        "case": "deadline_s_0.01",
+        "model": {
+          "duration_s": 10.0,
+          "drain_s": 1.0,
+          "stations": 12,
+          "rates_mbps": [
+            12.0,
+            24.0,
+            54.0,
+            108.0
+          ],
+          "background_mbps": 18.0,
+          "background_bursty": false,
+          "rt_bytes": 400,
+          "bg_bytes": 1200,
+          "rt_period_s": 0.01,
+          "deadline_s": 0.01,
+          "queue_limit": 256,
+          "max_attempts": 4,
+          "channel_bin_s": 0.05,
+          "bad_enter": 0.05,
+          "bad_exit": 0.35,
+          "good_success": 0.98,
+          "bad_success": 0.55,
+          "bad_rate_multiplier": 0.5
+        },
+        "scheduler": {
+          "stations": 12,
+          "quantum_s": 0.001,
+          "credit_cap_s": 0.02,
+          "urgency_horizon_s": 0.01,
+          "fairness_weight": 0.25,
+          "background_share": 0.2,
+          "background_debt_cap_s": 0.02,
+          "estimator_alpha": 0.2
+        }
+      },
+      {
+        "case": "deadline_s_0.04",
+        "model": {
+          "duration_s": 10.0,
+          "drain_s": 1.0,
+          "stations": 12,
+          "rates_mbps": [
+            12.0,
+            24.0,
+            54.0,
+            108.0
+          ],
+          "background_mbps": 18.0,
+          "background_bursty": false,
+          "rt_bytes": 400,
+          "bg_bytes": 1200,
+          "rt_period_s": 0.01,
+          "deadline_s": 0.04,
+          "queue_limit": 256,
+          "max_attempts": 4,
+          "channel_bin_s": 0.05,
+          "bad_enter": 0.05,
+          "bad_exit": 0.35,
+          "good_success": 0.98,
+          "bad_success": 0.55,
+          "bad_rate_multiplier": 0.5
+        },
+        "scheduler": {
+          "stations": 12,
+          "quantum_s": 0.001,
+          "credit_cap_s": 0.02,
+          "urgency_horizon_s": 0.01,
+          "fairness_weight": 0.25,
+          "background_share": 0.2,
+          "background_debt_cap_s": 0.02,
+          "estimator_alpha": 0.2
+        }
+      },
+      {
+        "case": "deadline_s_0.08",
+        "model": {
+          "duration_s": 10.0,
+          "drain_s": 1.0,
+          "stations": 12,
+          "rates_mbps": [
+            12.0,
+            24.0,
+            54.0,
+            108.0
+          ],
+          "background_mbps": 18.0,
+          "background_bursty": false,
+          "rt_bytes": 400,
+          "bg_bytes": 1200,
+          "rt_period_s": 0.01,
+          "deadline_s": 0.08,
+          "queue_limit": 256,
+          "max_attempts": 4,
+          "channel_bin_s": 0.05,
+          "bad_enter": 0.05,
+          "bad_exit": 0.35,
+          "good_success": 0.98,
+          "bad_success": 0.55,
+          "bad_rate_multiplier": 0.5
+        },
+        "scheduler": {
+          "stations": 12,
+          "quantum_s": 0.001,
+          "credit_cap_s": 0.02,
+          "urgency_horizon_s": 0.01,
+          "fairness_weight": 0.25,
+          "background_share": 0.2,
+          "background_debt_cap_s": 0.02,
+          "estimator_alpha": 0.2
+        }
+      },
+      {
+        "case": "bad_enter_0.2",
+        "model": {
+          "duration_s": 10.0,
+          "drain_s": 1.0,
+          "stations": 12,
+          "rates_mbps": [
+            12.0,
+            24.0,
+            54.0,
+            108.0
+          ],
+          "background_mbps": 18.0,
+          "background_bursty": false,
+          "rt_bytes": 400,
+          "bg_bytes": 1200,
+          "rt_period_s": 0.01,
+          "deadline_s": 0.025,
+          "queue_limit": 256,
+          "max_attempts": 4,
+          "channel_bin_s": 0.05,
+          "bad_enter": 0.2,
+          "bad_exit": 0.35,
+          "good_success": 0.98,
+          "bad_success": 0.55,
+          "bad_rate_multiplier": 0.5
+        },
+        "scheduler": {
+          "stations": 12,
+          "quantum_s": 0.001,
+          "credit_cap_s": 0.02,
+          "urgency_horizon_s": 0.01,
+          "fairness_weight": 0.25,
+          "background_share": 0.2,
+          "background_debt_cap_s": 0.02,
+          "estimator_alpha": 0.2
+        }
+      },
+      {
+        "case": "rt_period_s_0.005",
+        "model": {
+          "duration_s": 10.0,
+          "drain_s": 1.0,
+          "stations": 12,
+          "rates_mbps": [
+            12.0,
+            24.0,
+            54.0,
+            108.0
+          ],
+          "background_mbps": 18.0,
+          "background_bursty": false,
+          "rt_bytes": 400,
+          "bg_bytes": 1200,
+          "rt_period_s": 0.005,
+          "deadline_s": 0.025,
+          "queue_limit": 256,
+          "max_attempts": 4,
+          "channel_bin_s": 0.05,
+          "bad_enter": 0.05,
+          "bad_exit": 0.35,
+          "good_success": 0.98,
+          "bad_success": 0.55,
+          "bad_rate_multiplier": 0.5
+        },
+        "scheduler": {
+          "stations": 12,
+          "quantum_s": 0.001,
+          "credit_cap_s": 0.02,
+          "urgency_horizon_s": 0.01,
+          "fairness_weight": 0.25,
+          "background_share": 0.2,
+          "background_debt_cap_s": 0.02,
+          "estimator_alpha": 0.2
+        }
+      },
+      {
+        "case": "rt_period_s_0.02",
+        "model": {
+          "duration_s": 10.0,
+          "drain_s": 1.0,
+          "stations": 12,
+          "rates_mbps": [
+            12.0,
+            24.0,
+            54.0,
+            108.0
+          ],
+          "background_mbps": 18.0,
+          "background_bursty": false,
+          "rt_bytes": 400,
+          "bg_bytes": 1200,
+          "rt_period_s": 0.02,
+          "deadline_s": 0.025,
+          "queue_limit": 256,
+          "max_attempts": 4,
+          "channel_bin_s": 0.05,
+          "bad_enter": 0.05,
+          "bad_exit": 0.35,
+          "good_success": 0.98,
+          "bad_success": 0.55,
+          "bad_rate_multiplier": 0.5
+        },
+        "scheduler": {
+          "stations": 12,
+          "quantum_s": 0.001,
+          "credit_cap_s": 0.02,
+          "urgency_horizon_s": 0.01,
+          "fairness_weight": 0.25,
+          "background_share": 0.2,
+          "background_debt_cap_s": 0.02,
+          "estimator_alpha": 0.2
+        }
+      },
+      {
+        "case": "bursty_background",
+        "model": {
+          "duration_s": 10.0,
+          "drain_s": 1.0,
+          "stations": 12,
+          "rates_mbps": [
+            12.0,
+            24.0,
+            54.0,
+            108.0
+          ],
+          "background_mbps": 18.0,
+          "background_bursty": true,
+          "rt_bytes": 400,
+          "bg_bytes": 1200,
+          "rt_period_s": 0.01,
+          "deadline_s": 0.025,
+          "queue_limit": 256,
+          "max_attempts": 4,
+          "channel_bin_s": 0.05,
+          "bad_enter": 0.05,
+          "bad_exit": 0.35,
+          "good_success": 0.98,
+          "bad_success": 0.55,
+          "bad_rate_multiplier": 0.5
+        },
+        "scheduler": {
+          "stations": 12,
+          "quantum_s": 0.001,
+          "credit_cap_s": 0.02,
+          "urgency_horizon_s": 0.01,
+          "fairness_weight": 0.25,
+          "background_share": 0.2,
+          "background_debt_cap_s": 0.02,
+          "estimator_alpha": 0.2
+        }
+      },
+      {
+        "case": "rate_scale_0.5",
+        "model": {
+          "duration_s": 10.0,
+          "drain_s": 1.0,
+          "stations": 12,
+          "rates_mbps": [
+            6.0,
+            12.0,
+            27.0,
+            54.0
+          ],
+          "background_mbps": 18.0,
+          "background_bursty": false,
+          "rt_bytes": 400,
+          "bg_bytes": 1200,
+          "rt_period_s": 0.01,
+          "deadline_s": 0.025,
+          "queue_limit": 256,
+          "max_attempts": 4,
+          "channel_bin_s": 0.05,
+          "bad_enter": 0.05,
+          "bad_exit": 0.35,
+          "good_success": 0.98,
+          "bad_success": 0.55,
+          "bad_rate_multiplier": 0.5
+        },
+        "scheduler": {
+          "stations": 12,
+          "quantum_s": 0.001,
+          "credit_cap_s": 0.02,
+          "urgency_horizon_s": 0.01,
+          "fairness_weight": 0.25,
+          "background_share": 0.2,
+          "background_debt_cap_s": 0.02,
+          "estimator_alpha": 0.2
+        }
+      },
+      {
+        "case": "rate_scale_2",
+        "model": {
+          "duration_s": 10.0,
+          "drain_s": 1.0,
+          "stations": 12,
+          "rates_mbps": [
+            24.0,
+            48.0,
+            108.0,
+            216.0
+          ],
+          "background_mbps": 18.0,
+          "background_bursty": false,
+          "rt_bytes": 400,
+          "bg_bytes": 1200,
+          "rt_period_s": 0.01,
+          "deadline_s": 0.025,
+          "queue_limit": 256,
+          "max_attempts": 4,
+          "channel_bin_s": 0.05,
+          "bad_enter": 0.05,
+          "bad_exit": 0.35,
+          "good_success": 0.98,
+          "bad_success": 0.55,
+          "bad_rate_multiplier": 0.5
+        },
+        "scheduler": {
+          "stations": 12,
+          "quantum_s": 0.001,
+          "credit_cap_s": 0.02,
+          "urgency_horizon_s": 0.01,
+          "fairness_weight": 0.25,
+          "background_share": 0.2,
+          "background_debt_cap_s": 0.02,
+          "estimator_alpha": 0.2
+        }
+      }
+    ],
+    "source_hashes": {
+      "schedulers.py": "445f6e96e094374f53ac6548c828cc133f4ab0144000cccc67e761d21ebfa922",
+      "test_schedulers.py": "474030633ac7b3804182d6224a99754fc8b7afd2ccd1e54b32b4ab66b963609b",
+      "simulator.py": "2b188002c47a1066eb92d7c1543510f6182ee3a1b4ee23bd6788696a2e004031",
+      "test_simulator.py": "ffab44961c50f34f9463decc525efb3b0e2b1eec33b4bdae1e080744c67b2d09",
+      "run_all.py": "aab525da630cafbde20440440472bfe40d32e58f322496d2acf408c7d0a11000"
+    }
+  },
+  "environment": {
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "numpy": "2.4.2",
+    "pandas": "3.0.1",
+    "scipy": "1.17.1",
+    "matplotlib": "3.10.8"
+  }
+}
