@@ -26,7 +26,8 @@ DATASET_DIR = Path(__file__).resolve().parent / "datasets"
 OUT_DIR.mkdir(exist_ok=True)
 
 POLICIES = [
-    "round_robin", "edf", "service_drr", "edca", "wfq", "priority_drr", "proposed", "proposed_tuned"
+    "round_robin", "edf", "service_drr", "edca", "wfq", "priority_drr",
+    "m_lwdf", "exp_rule", "lyapunov", "lsdsf", "proposed", "proposed_tuned"
 ]
 
 POLICY_LABELS = {
@@ -36,6 +37,10 @@ POLICY_LABELS = {
     "edca": "802.11e EDCA",
     "wfq": "WFQ (PGPS)",
     "priority_drr": "Priority-DRR",
+    "m_lwdf": "M-LWDF",
+    "exp_rule": "EXP-Rule",
+    "lyapunov": "Lyapunov (D-P-P)",
+    "lsdsf": "LSDSF",
     "proposed": "U-AFS (Default)",
     "proposed_tuned": "U-AFS (SPSA-Tuned)",
 }
@@ -169,7 +174,8 @@ def run_study(seeds=20, duration_s=5.0):
 
     # Generate 5-regime publication visualization (2x3 grid)
     fig, axes = plt.subplots(2, 3, figsize=(17, 9))
-    colors = ["#E69F00", "#D55E00", "#009E73", "#F0E442", "#56B4E9", "#CC79A7", "#0072B2", "#1F4E79"]
+    cmap = plt.cm.get_cmap("tab20", len(POLICIES))
+    colors = [cmap(i) for i in range(len(POLICIES))]
 
     for idx, (reg_name, _) in enumerate(REGIMES):
         ax = axes[idx // 3, idx % 3]

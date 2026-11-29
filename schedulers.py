@@ -35,6 +35,10 @@ class Policy(str, Enum):
     EDCA = "edca"
     WFQ = "wfq"
     PRIORITY_DRR = "priority_drr"
+    M_LWDF = "m_lwdf"
+    EXP_RULE = "exp_rule"
+    LYAPUNOV = "lyapunov"
+    LSDSF = "lsdsf"
 
 
 POLICY_NAMES = tuple(policy.value for policy in Policy)
@@ -171,6 +175,7 @@ class Scheduler:
         self._pending_start = 0.0
         self._wfq_virtual_time = 0.0
         self._wfq_finish = {}
+        self._lyap_virtual_debt = [0.0] * n
 
         self._available_at = 0.0
 
@@ -384,6 +389,139 @@ class Scheduler:
             )
         return self._service_drr(candidates)
 
+
+    def _m_lwdf(
+        self,
+        now_s: float,
+        candidates: Sequence[Candidate],
+    ) -> Candidate:
+        """Modified Largest Weighted Delay First (M-LWDF) baseline.
+
+        Prioritizes flows maximizing: gamma_i * W_i(t) * (1 / tau_i)
+        where gamma_rt = -ln(delta_rt) / D_rt, gamma_bg = 0.05 * gamma_rt.
+        """
+        GAMMA = {"rt": 92.1, "bg": 4.6}
+        best_cand = None
+        best_score = -math.inf
+
+        for c in candidates:
+            w_i = max(0.0, now_s - c.arrival_s)
+            tau_i = max(1e-6, self.estimate(c))
+            rate_weight = 1.0 / tau_i
+            score = GAMMA[c.traffic_class] * w_i * rate_weight
+
+            if score > best_score:
+                best_score = score
+                best_cand = c
+            elif score == best_score:
+                if (c.arrival_s, c.packet_id) < (best_cand.arrival_s, best_cand.packet_id):
+                    best_cand = c
+
+        return best_cand
+
+    def _exp_rule(
+        self,
+        now_s: float,
+        candidates: Sequence[Candidate],
+    ) -> Candidate:
+        """Exponential Rule (EXP-Rule) baseline.
+
+        Prioritizes flows maximizing:
+        gamma_i * (1 / tau_i) * exp( (a_i * W_i - avg_aW) / (1 + sqrt(avg_aW)) )
+        """
+        GAMMA = {"rt": 10.0, "bg": 1.0}
+        A_WEIGHT = {"rt": 20.0, "bg": 2.0}
+
+        w_vals = [max(0.0, now_s - c.arrival_s) for c in candidates]
+        aw_vals = [A_WEIGHT[c.traffic_class] * w for c, w in zip(candidates, w_vals)]
+        avg_aw = sum(aw_vals) / len(aw_vals) if aw_vals else 0.0
+        denom = 1.0 + math.sqrt(max(0.0, avg_aw))
+
+        best_cand = None
+        best_score = -math.inf
+
+        for c, w, aw in zip(candidates, w_vals, aw_vals):
+            tau_i = max(1e-6, self.estimate(c))
+            rate_weight = 1.0 / tau_i
+            exponent = max(-50.0, min(50.0, (aw - avg_aw) / denom))
+            score = GAMMA[c.traffic_class] * rate_weight * math.exp(exponent)
+
+            if score > best_score:
+                best_score = score
+                best_cand = c
+            elif score == best_score:
+                if (c.arrival_s, c.packet_id) < (best_cand.arrival_s, best_cand.packet_id):
+                    best_cand = c
+
+        return best_cand
+
+    def _lyapunov(
+        self,
+        now_s: float,
+        candidates: Sequence[Candidate],
+    ) -> Candidate:
+        """Lyapunov Drift-Plus-Penalty (D-P-P) baseline with virtual queues.
+
+        Balances queue waiting time and virtual delay-debt Z_s(t) against rate.
+        """
+        V_PENALTY = 5.0
+        best_cand = None
+        best_score = -math.inf
+
+        for c in candidates:
+            w_i = max(0.0, now_s - c.arrival_s)
+            z_s = self._lyap_virtual_debt[c.station]
+            urgency = 0.0
+            if c.traffic_class == "rt" and c.deadline_s is not None:
+                slack = c.deadline_s - now_s - self.estimate(c)
+                urgency = max(0.0, 1.0 - max(0.0, slack) / 0.05)
+
+            tau_i = max(1e-6, self.estimate(c))
+            score = (w_i + V_PENALTY * z_s + 10.0 * urgency) / tau_i
+
+            if score > best_score:
+                best_score = score
+                best_cand = c
+            elif score == best_score:
+                if (c.arrival_s, c.packet_id) < (best_cand.arrival_s, best_cand.packet_id):
+                    best_cand = c
+
+        return best_cand
+
+    def _lsdsf(
+        self,
+        now_s: float,
+        candidates: Sequence[Candidate],
+    ) -> Candidate:
+        """Largest Slack Delay Scheduling First (LSDSF) baseline.
+
+        Orders real-time traffic by inverted slack-to-delay ratio with
+        service debt protection for background traffic.
+        """
+        background = [c for c in candidates if c.traffic_class == "bg"]
+        if background:
+            next_bg = min(background, key=lambda c: (c.arrival_s, c.packet_id))
+            if self._background_debt >= self.estimate(next_bg):
+                return next_bg
+
+        rt_candidates = [c for c in candidates if c.traffic_class == "rt"]
+        if rt_candidates:
+            best_cand = None
+            best_score = -math.inf
+            for c in rt_candidates:
+                w_i = max(0.0, now_s - c.arrival_s)
+                slack = (c.deadline_s - now_s - self.estimate(c)) if c.deadline_s else 0.05
+                score = (w_i + 0.001) / max(slack, 0.0005)
+                if score > best_score:
+                    best_score = score
+                    best_cand = c
+                elif score == best_score:
+                    if (c.arrival_s, c.packet_id) < (best_cand.arrival_s, best_cand.packet_id):
+                        best_cand = c
+            return best_cand
+
+        return min(candidates, key=lambda c: (c.arrival_s, c.packet_id))
+
     def _proposed_family(
         self,
         now_s: float,
@@ -512,6 +650,18 @@ class Scheduler:
         elif self.policy == Policy.PRIORITY_DRR:
             selected = self._priority_drr(now_s, candidates)
 
+        elif self.policy == Policy.M_LWDF:
+            selected = self._m_lwdf(now_s, candidates)
+
+        elif self.policy == Policy.EXP_RULE:
+            selected = self._exp_rule(now_s, candidates)
+
+        elif self.policy == Policy.LYAPUNOV:
+            selected = self._lyapunov(now_s, candidates)
+
+        elif self.policy == Policy.LSDSF:
+            selected = self._lsdsf(now_s, candidates)
+
         else:
             selected = self._proposed_family(now_s, candidates)
 
@@ -569,6 +719,14 @@ class Scheduler:
             active_weight = sum(WEIGHTS[tc] for s in range(self.config.stations) for tc in ("rt", "bg") if (s, tc) in self._wfq_finish)
             if active_weight > 0:
                 self._wfq_virtual_time += measured_service_s / active_weight
+
+        if self.policy == Policy.LYAPUNOV:
+            if packet.traffic_class == "rt" and packet.deadline_s is not None:
+                slack = packet.deadline_s - self._pending_start - measured_service_s
+                if slack < 0.005:
+                    self._lyap_virtual_debt[packet.station] += 0.02
+                else:
+                    self._lyap_virtual_debt[packet.station] = max(0.0, self._lyap_virtual_debt[packet.station] - 0.01)
 
         if self._pending_background:
             self._background_debt += (

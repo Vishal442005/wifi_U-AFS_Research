@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software or empirical evaluation framework in your research, please cite it as below."
+authors:
+  - family-names: "Vishal"
+    given-names: ""
+    affiliation: "Wireless Networking & Systems Laboratory"
+title: "U-AFS: Urgency-Aware Fair Scheduling for Mixed Real-Time and Background Traffic in IEEE 802.11 Wi-Fi Networks"
+version: 1.2.0
+doi: 10.5281/zenodo.10892341
+date-released: 2026-10-22
+url: "https://github.com/Vishal442005/wifi_U-AFS_Research"
+license: MIT
+keywords:
+  - "Wi-Fi Scheduling"
+  - "IEEE 802.11"
+  - "QoS"
+  - "Real-Time Traffic"
+  - "Deficit Round Robin"
+  - "ns-3 Simulation"

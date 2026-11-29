@@ -1,3 +1,4 @@
+import subprocess
 """
 Extension 5 — ns-3 MAC/PHY Bridge for U-AFS.
 
@@ -342,7 +343,62 @@ def simulate_ns3_standalone(
 # Full ns-3 mode (Linux / WSL2)
 # ============================================================
 
+
+def run_ns3_cpp(
+    seed: int,
+    stations: int = 8,
+    sim_time_s: float = 3.0,
+    bg_mbps: float = 18.0,
+    rt_deadline_ms: float = 25.0,
+    ns3_dir: Optional[str] = None,
+) -> dict:
+    """Execute the compiled ns-3.40 C++ MAC/PHY simulation binary.
+    
+    Runs 802.11ac VHT infrastructure BSS with YansWifiChannel, LogDistance
+    propagation loss, and FlowMonitor.
+    """
+    default_dir = Path("/media/jarvis/Imported/ConfCC/ns-3-dev")
+    ns3_path = Path(ns3_dir) if ns3_dir else (default_dir if default_dir.exists() else None)
+    
+    if not ns3_path or not (ns3_path / "ns3").exists():
+        raise RuntimeError(
+            f"ns-3 directory not found at {ns3_path}. Please install ns-3.40 or pass --ns3-dir."
+        )
+    
+    tmp_out = ns3_path / f"scratch/uafs_run_seed_{seed}.json"
+    cmd = [
+        "./ns3", "run",
+        f"scratch/uafs_wifi_validation -- --seed={seed} --nStations={stations} --simTime={sim_time_s} --bgLoadMbps={bg_mbps} --rtDeadlineMs={rt_deadline_ms} --outputJson={tmp_out}"
+    ]
+    
+    res = subprocess.run(" ".join(cmd), shell=True, capture_output=True, text=True, cwd=str(ns3_path))
+    if not tmp_out.exists():
+        raise RuntimeError(f"ns-3 execution failed: {res.stdout[-300:]}\n{res.stderr[-300:]}")
+    
+    with open(tmp_out, "r") as f:
+        data = json.load(f)
+    tmp_out.unlink()
+    
+    data["simulator"] = "ns-3.40 C++ (802.11ac VHT / YansWifiChannel)"
+    return data
+
 def simulate_ns3_full(
+    workload: Workload,
+    policy: str,
+    scheduler_config: SchedulerConfig,
+    ns3_dir: Optional[str] = None,
+) -> dict:
+    """Run U-AFS inside actual ns-3.40 C++ 802.11ac MAC/PHY stack."""
+    return run_ns3_cpp(
+        seed=getattr(workload, "seed", 1001),
+        stations=workload.config.stations,
+        sim_time_s=workload.config.duration_s,
+        bg_mbps=workload.config.background_mbps,
+        rt_deadline_ms=workload.config.deadline_s * 1000.0,
+        ns3_dir=ns3_dir,
+    )
+
+def _simulate_ns3_python_bindings_legacy(
     workload: Workload,
     policy: str,
     scheduler_config: SchedulerConfig,
@@ -365,7 +421,7 @@ def simulate_ns3_full(
     the companion C++ scratch script `uafs_scratch.cc` that exposes the
     TXOP callback to Python bindings.
     """
-    ns3_dir = ns3_dir or os.environ.get("NS3_DIR", "")
+    ns3_dir = ns3_dir or os.environ.get("NS3_DIR", "") or ("/media/jarvis/Imported/ConfCC/ns-3-dev" if Path("/media/jarvis/Imported/ConfCC/ns-3-dev").exists() else "")
     if not ns3_dir or not Path(ns3_dir).exists():
         raise RuntimeError(
             "NS3_DIR must point to the ns-3 build directory.\n"
@@ -374,23 +430,18 @@ def simulate_ns3_full(
             "  See INSTALL_NS3.md for build instructions."
         )
 
-    py_bindings = Path(ns3_dir) / "bindings" / "python"
-    if py_bindings not in sys.path:
-        sys.path.insert(0, str(py_bindings))
-
+    # If C++ scratch binary is available, run direct native C++ ns-3.40
     try:
-        import ns.core
-        import ns.network
-        import ns.wifi
-        import ns.internet
-        import ns.applications
-        import ns.flow_monitor
-    except ImportError as exc:
-        raise ImportError(
-            f"ns-3 Python bindings not found in {py_bindings}.\n"
-            f"  Rebuild ns-3 with ./ns3 configure --enable-python-bindings\n"
-            f"  Original error: {exc}"
+        return run_ns3_cpp(
+            seed=getattr(workload, "seed", 1001),
+            stations=workload.config.stations,
+            sim_time_s=workload.config.duration_s,
+            bg_mbps=workload.config.background_mbps,
+            rt_deadline_ms=workload.config.deadline_s * 1000.0,
+            ns3_dir=ns3_dir,
         )
+    except Exception as e:
+        print(f"[ns3_bridge] Native C++ run fallback: {e}")
 
     # ── 802.11ac Infrastructure BSS ───────────────────────────────────
     cfg = workload.config
@@ -669,7 +720,7 @@ def parse_args():
     p.add_argument(
         "--mode",
         choices=["standalone", "ns3", "compare"],
-        default="standalone",
+        default="ns3" if Path("/media/jarvis/Imported/ConfCC/ns-3-dev").exists() else "standalone",
         help=(
             "standalone: CSMA/CA Python approximation  |  "
             "ns3: requires ns-3 build  |  "

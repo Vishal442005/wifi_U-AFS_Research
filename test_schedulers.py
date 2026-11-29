@@ -588,3 +588,51 @@ class ReproducibilityTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+
+class SotaBaselineTests(unittest.TestCase):
+    def test_m_lwdf_prioritizes_higher_weighted_delay(self):
+        sched = Scheduler(
+            policy="m_lwdf",
+            config=SchedulerConfig(stations=2),
+        )
+        c0 = packet(0, station=0, kind="bg", arrival=0.0, nominal=0.001)
+        c1 = packet(1, station=1, kind="rt", arrival=0.002, nominal=0.001, deadline=0.04)
+        chosen = sched.choose(0.010, [c0, c1])
+        # RT packet has high gamma (92.1) and waiting time (0.008) -> wins over BG (gamma 4.6, waiting 0.010)
+        self.assertEqual(chosen.packet_id, 1)
+        sched.complete(1, 0.001)
+
+    def test_exp_rule_prioritizes_large_delay_rt(self):
+        sched = Scheduler(
+            policy="exp_rule",
+            config=SchedulerConfig(stations=2),
+        )
+        c0 = packet(0, station=0, kind="bg", arrival=0.005, nominal=0.001)
+        c1 = packet(1, station=1, kind="rt", arrival=0.0, nominal=0.001, deadline=0.05)
+        chosen = sched.choose(0.010, [c0, c1])
+        self.assertEqual(chosen.packet_id, 1)
+        sched.complete(1, 0.001)
+
+    def test_lyapunov_drift_plus_penalty_selection(self):
+        sched = Scheduler(
+            policy="lyapunov",
+            config=SchedulerConfig(stations=2),
+        )
+        c0 = packet(0, station=0, kind="bg", arrival=0.0, nominal=0.001)
+        c1 = packet(1, station=1, kind="rt", arrival=0.002, nominal=0.001, deadline=0.015)
+        chosen = sched.choose(0.010, [c0, c1])
+        self.assertEqual(chosen.packet_id, 1)
+        sched.complete(1, 0.001)
+
+    def test_lsdsf_prioritizes_tight_slack_rt(self):
+        sched = Scheduler(
+            policy="lsdsf",
+            config=SchedulerConfig(stations=2),
+        )
+        c0 = packet(0, station=0, kind="rt", arrival=0.0, nominal=0.001, deadline=0.050)
+        c1 = packet(1, station=1, kind="rt", arrival=0.0, nominal=0.001, deadline=0.015)
+        chosen = sched.choose(0.010, [c0, c1])
+        # c1 has tighter slack (0.015 - 0.010 - 0.001 = 0.004) -> higher score
+        self.assertEqual(chosen.packet_id, 1)
+        sched.complete(1, 0.001)

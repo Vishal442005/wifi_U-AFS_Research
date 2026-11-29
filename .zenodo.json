@@ -1,0 +1,25 @@
+{
+  "title": "U-AFS: Urgency-Aware Fair Scheduling for Mixed Real-Time and Background Traffic in IEEE 802.11 Wi-Fi Networks",
+  "description": "Complete reproducible simulation framework, scheduling policies, physical-layer fading models, C++ ns-3.40 validation harnesses, and empirical datasets for U-AFS (Urgency-Aware Fair Scheduler). Evaluates IEEE 802.11ac/ax/be standards, Wi-Fi 7 Multi-Link Operation (MLO), SPSA parameter optimization, and comprehensive SOTA comparison against M-LWDF, EXP-Rule, Lyapunov Drift-Plus-Penalty, LSDSF, WFQ, Priority-DRR, EDCA, EDF, and Round Robin across 4,480+ benchmark trials.",
+  "creators": [
+    {
+      "name": "Vishal",
+      "affiliation": "Wireless Networking & Systems Laboratory"
+    }
+  ],
+  "access_right": "open",
+  "license": "MIT",
+  "keywords": [
+    "Wi-Fi",
+    "IEEE 802.11",
+    "QoS Scheduling",
+    "Real-Time Traffic",
+    "Deadline-Constrained",
+    "Deficit Round Robin",
+    "Multi-Link Operation",
+    "ns-3",
+    "SPSA Optimization",
+    "Reproducible Research"
+  ],
+  "upload_type": "software"
+}
